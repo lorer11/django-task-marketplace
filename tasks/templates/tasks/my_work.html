@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-light">
+
+<h2 class="d-flex justify-content-center mb-4">Мои текущие проекты</h2>
+
+<div class="d-flex justify-content-center row">
+    {% for task in orders_task %}
+    <div class="col-md-6 mb-4 mx-3">
+        <div class="card work-card h-100">
+            <div class="card-body">
+                <h3 class="h5">{{ task.title }}</h3>
+                <p class="small text-muted mb-2">Заказчик: {{ task.user.username }}</p>
+                <p class="fw-bold text-info">{{ task.budget }} руб.</p>
+
+                <div class="status-box mt-3">
+                    {% if not task.is_completed %}
+                        <span class="status-pulse red">●</span> В процессе
+                        <a href="{% url 'complete_task' task.id %}" class="btn btn-sm btn-success ms-3">Завершить</a>
+                    {% else %}
+                        <span class="status-pulse green">●</span> Выполнено
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="d-flex justify-content-center">
+    <a href="{% url 'index' %}" class="btn btn-primary btn-sm">Вернуться на главную</a>
+</div>
+
+</body>
+</html>

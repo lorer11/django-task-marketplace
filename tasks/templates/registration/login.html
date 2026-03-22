@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход | Neon Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-light">
+
+    <div class="container vh-100 d-flex justify-content-center align-items-center">
+        
+        <div class="card bg-gray border-secondary p-4 shadow-lg" style="width: 100%; max-width: 400px;">
+            <div class="card-body">
+                <h2 class="text-center mb-4 h4">Вход в аккаунт</h2>
+
+                <form method="POST" class="django-form-custom">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        {{ form.as_p }}
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-info fw-bold">Войти</button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-4">
+                    <p class="small text-secondary">
+                        Нет аккаунта? 
+                        <a href="{% url 'register' %}" class="text-info text-decoration-none fw-bold">Зарегистрировать</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

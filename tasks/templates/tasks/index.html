@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Marketplace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-light">
+    <div class="container mt-5"> {% if user.is_authenticated %}
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Привет, <span class="text-info">{{ user }}</span></h1>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm">Выйти</button>
+            </form>
+        </div>
+
+        <div class="row"> <div class="col-md-4">
+                <nav class="mb-4">
+                    <a href="{% url 'my_tasks' %}" class="btn btn-secondary w-100 mb-2">Мои задачи</a>
+                    <a href="{% url 'my_work' %}" class="btn btn-secondary w-100">Моя работа</a>
+                </nav>
+
+                <section class="p-4 rounded-3" style="background: rgba(255,255,255,0.05); border: 1px solid #444;">
+                    <h3 class="h5">Опубликовать задачу</h3>
+                    <form method="POST" action="{% url 'create_task' %}" class="custom-django-form">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit" class="btn btn-primary w-100">Опубликовать</button>
+                    </form>
+                </section>
+            </div>
+
+            <div class="col-md-8">
+                <h2 class="h4 mb-3">Все доступные задачи:</h2>
+                <div class="list-group"> {% for t in tasks %}
+                    <div class="list-group-item bg-transparent border-secondary d-flex justify-content-between align-items-center">
+                        <a href="{% url 'task_detail' t.pk %}" class="text-info text-decoration-none fw-bold">{{ t.title }}</a>
+                        <span class="badge bg-success">{{ t.budget }} руб.</span>
+                    </div>
+                    {% empty %}
+                        <p class="text-muted">Задач пока нет.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+        <div class="text-center mt-5">
+            <p class="lead">Войдите в аккаунт, чтобы продолжить.</p>
+            <a href="{% url 'login' %}" class="btn btn-primary px-4">Войти</a>
+            <a href="{% url 'register'%}" class="btn btn-outline-light px-4">Регистрация</a>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

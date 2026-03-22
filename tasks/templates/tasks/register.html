@@ -1,0 +1,8 @@
+<h2>Регистрация нового исполнителя</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }} <button type="submit">Создать аккаунт</button>
+</form>
+
+<p>Уже есть аккаунт? <a href="/accounts/login/">Войти</a></p>

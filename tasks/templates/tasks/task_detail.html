@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Задача: {{ task.title }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-light py-5">
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            
+            <div class="card bg-dark border-secondary mb-4 shadow">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge bg-info text-dark">{{ task.category.name }}</span>
+                        <h1 class="h3 mb-0 text-white">{{ task.title }}</h1>
+                    </div>
+                    <hr class="border-secondary">
+                    <p class="lead text-white">{{ task.description }}</p>
+                    <div class="row g-3 mt-2">
+                        <div class="col-sm-6">
+                            <small class="text-secondary d-block">Бюджет</small>
+                            <span class="h4 text-success fw-bold">{{ task.budget }} ₽</span>
+                        </div>
+                        <div class="col-sm-6 text-sm-end">
+                            <small class="text-secondary d-block">Заказчик</small>
+                            <span class="fw-bold text-white">{{ task.user.username }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% if task.is_active %}
+                <section class="mb-4">
+                    <h3 class="h5 mb-3 border-start border-info ps-3">Отклики на задачу</h3>
+                    <div class="list-group">
+                        {% for bid in task.bids.all %}
+                        <div class="list-group-item bg-black border-secondary text-light d-flex justify-content-between align-items-center mb-2 rounded shadow-sm">
+                            <div>
+                                <span class="fw-bold text-info">{{ bid.user.username }}</span>
+                                <div class="small">Предложил: <span class="text-success">{{ bid.offered_price }} ₽</span></div>
+                            </div>
+                            {% if request.user == task.user %}
+                                <a href="{% url 'accept_bid' bid.id %}" class="btn btn-sm btn-info fw-bold">Принять</a>
+                            {% endif %}
+                        </div>
+                        {% empty %}
+                        <div class="alert alert-dark border-secondary">Откликов пока нет. Будь первым!</div>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% else %}
+                <div class="alert alert-success bg-success bg-opacity-10 border-success text-success p-4 d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h3 class="h5 mb-1">Исполнитель выбран!</h3>
+                        <p class="mb-0">Работу выполняет: <strong>{{ task.executor.username }}</strong></p>
+                    </div>
+                    <i class="fas fa-check-circle fa-2x"></i>
+                </div>
+            {% endif %}
+
+            {% if task.is_active and user != task.user %}
+                <div class="card bg-dark border-info mt-5">
+                    <div class="card-body">
+                        <h3 class="h5 mb-3 text-info">Оставить отклик</h3>
+                        <form method="POST" class="django-form-custom">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button type="submit" class="btn btn-info w-100 fw-bold mt-2">Отправить предложение</button>
+                        </form>
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="text-center mt-5">
+                <a href="{% url 'index' %}" class="btn btn-primary btn-sm"> Вернуться на главную</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
